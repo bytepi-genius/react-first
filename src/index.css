@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-primary: #020617; /* Slate 950 */
+  --color-secondary: #0f172a; /* Slate 900 */
+  --color-accent: #22d3ee;  /* Cyan 400 */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-slate-950 text-slate-300 antialiased;
+    /* Basic starry background depth via radial gradients */
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(34, 211, 238, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 85% 30%, rgba(34, 211, 238, 0.04) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+/* Pure CSS Starry particles using multiple box shadows */
+.stars {
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  box-shadow: 
+    10vw 20vh #22d3ee, 30vw 40vh rgba(255,255,255,0.8), 50vw 10vh #22d3ee, 70vw 60vh #22d3ee, 90vw 30vh rgba(255,255,255,0.8),
+    20vw 80vh #22d3ee, 40vw 35vh #22d3ee, 60vw 70vh rgba(255,255,255,0.8), 80vw 20vh #22d3ee, 15vw 50vh #22d3ee,
+    85vw 90vh rgba(255,255,255,0.8), 25vw 15vh #22d3ee, 75vw 45vh #22d3ee, 55vw 85vh rgba(255,255,255,0.8), 5vw 75vh #22d3ee;
+  border-radius: 50%;
+  animation: twinkle 4s infinite alternate;
+}
+
+.stars-2 {
+  width: 1px;
+  height: 1px;
+  background: transparent;
+  box-shadow: 
+    5vw 10vh #fff, 25vw 50vh #fff, 45vw 20vh #fff, 65vw 80vh #fff, 85vw 40vh #fff,
+    15vw 90vh #fff, 35vw 30vh #fff, 55vw 60vh #fff, 75vw 10vh #fff, 95vw 70vh #fff,
+    10vw 40vh #fff, 30vw 70vh #fff, 50vw 90vh #fff, 70vw 30vh #fff, 90vw 60vh #fff;
+  border-radius: 50%;
+  animation: twinkle 5s infinite alternate-reverse;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.2; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Glowing utilities */
+.glow-accent {
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+}
+.glow-accent-hover:hover {
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.7);
+}
